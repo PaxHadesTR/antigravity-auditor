@@ -1,5 +1,8 @@
 # Deferred Features — Antigravity Auditor Final Delivery Scope Freeze
 
+> **Status: the project is suspended (2026-11-29).** None of the items below is planned any more; this list is kept
+> as a record of the scope at the last release.
+
 Recorded per **Scope Freeze** decision: prioritize stable daily read-only Antigravity MCP usage and defer non-essential security/platform/client expansions cleanly without deleting existing `B4B-GOV` or `B4B-CNG` code.
 
 ## Deferred Items

@@ -1,5 +1,16 @@
 # Antigravity Auditor — Deterministic Control Plane + Mandatory Independent Second-Pass Verification
 
+> **Status: suspended (2026-11-29).** This project is no longer developed or maintained. The code and the
+> documentation stay here as they were at the last release; no fixes, releases or support are planned.
+>
+> If you installed it and no longer need it:
+> - remove the weekly scheduled task: `schtasks /Delete /TN "\AntigravityAuditor\Weekly" /F`;
+> - remove the `antigravity-auditor` entry from Antigravity's `~/.gemini/config/mcp_config.json`;
+> - remove the global skills it installed (`~/.gemini/config/skills/project-auditor-orchestrator`,
+>   `independent-audit-verifier` and the bundled ones) and any sidecars you created for it;
+> - keep a copy of `%LOCALAPPDATA%\AntigravityAuditor\database` if you want the audit history, then delete
+>   `%LOCALAPPDATA%\AntigravityAuditor`.
+
 This package turns Antigravity into a safer everyday engineering partner: it adds skills and project rules you use in ordinary conversations (planning a feature, reviewing a change, preparing a release), chat tools that audit a project on demand, and an automatic background audit. See [Everyday use](#everyday-use-in-antigravity) first; the rest of this README explains how the auditor works underneath.
 
 Technically, it implements the autonomous project auditor architecture for Antigravity App 2.0 on Windows 11. It provides a deterministic Python + SQLite control plane, mandatory two-pass audit verification in a separate Antigravity conversation, a 10-check Deterministic Evidence Verification Gate, a weekly Windows scheduled task (multi-pass audit + model catalogue sync), an MCP server for the Antigravity agent (start audits from the chat, review findings, approve and apply fixes), isolated Git worktree execution with one commit per fix, the auditor's own test run, optional automatic PR + merge behind GitHub CI, audit quality metrics, and multi-project recovery.
